@@ -1,0 +1,33 @@
+[
+  {
+    "key": "bachelor_of_computer_science_core",
+    "name": "Bachelor of Computer Science - Core Planning View",
+    "summary": "Curated planning view for foundational undergraduate computer science courses, useful for questions about core programming, mathematics, algorithms, writing, and language foundations.",
+    "required_courses": [
+      "COMP 232",
+      "COMP 248",
+      "COMP 249",
+      "COMP 348",
+      "COMP 352",
+      "ENCS 282"
+    ],
+    "recommended_courses": [
+      "SOEN 287",
+      "COMP 346"
+    ]
+  },
+  {
+    "key": "master_of_computer_science_intelligent_systems",
+    "name": "Master of Computer Science - Intelligent Systems Planning View",
+    "summary": "Curated graduate planning view centered on intelligent systems, applied AI, distributed systems, and information retrieval.",
+    "required_courses": [
+      "COMP 6231",
+      "COMP 6741"
+    ],
+    "recommended_courses": [
+      "COMP 6721",
+      "COMP 6791"
+    ]
+  }
+]
+

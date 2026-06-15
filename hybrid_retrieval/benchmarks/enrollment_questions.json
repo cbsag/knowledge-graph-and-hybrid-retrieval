@@ -1,0 +1,27 @@
+[
+  {
+    "question": "What are the prerequisites for COMP 352?",
+    "expected_keywords": ["comp 248", "comp 232"]
+  },
+  {
+    "question": "How many credits is COMP 348?",
+    "expected_keywords": ["3.0"]
+  },
+  {
+    "question": "Which courses are in the Bachelor of Computer Science core planning view?",
+    "expected_keywords": ["comp 232", "comp 248", "comp 249", "comp 348", "comp 352", "encs 282"]
+  },
+  {
+    "question": "Which planning view includes COMP 6741?",
+    "expected_keywords": ["master of computer science"]
+  },
+  {
+    "question": "Which course is most relevant to information retrieval and web search?",
+    "expected_keywords": ["comp 6791"]
+  },
+  {
+    "question": "Which course covers knowledge graphs or intelligent systems topics?",
+    "expected_keywords": ["comp 6741"]
+  }
+]
+
