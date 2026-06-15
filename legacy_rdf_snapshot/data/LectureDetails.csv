@@ -1,0 +1,4 @@
+﻿course_number,course_code,lecture_number,lecture_name,lecture_content,lecture_link
+6741,COMP,1,Introduction to Intelligent Systems,rdf_graph_construction/lecture_content/intelligent_systems_course_materials/slides01.pdf,https://moodle.concordia.ca/moodle/course/view.php?id=162041#coursecontentcollapse2
+6741,COMP,2,Introduction to Knowledge Graphs (RDF),"rdf_graph_construction/lecture_content/intelligent_systems_course_materials/worksheet01.pdf, rdf_graph_construction/lecture_content/intelligent_systems_course_materials/slides02.pdf",https://moodle.concordia.ca/moodle/course/view.php?id=162041#coursecontentcollapse3
+474,COMP,2,Introduction to Knowledge Graphs (RDF),"rdf_graph_construction/lecture_content/intelligent_systems_course_materials/worksheet01.pdf, rdf_graph_construction/lecture_content/intelligent_systems_course_materials/slides02.pdf",https://moodle.concordia.ca/moodle/course/view.php?id=162041#coursecontentcollapse3

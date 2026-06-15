@@ -1,0 +1,28 @@
+@prefix rdf:	<http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vivo: <http://vivoweb.org/ontology/core#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix Vocab: <http://example.org/Vocabulary/> .
+
+#Vocab:StudentCourses rdf:type rdf:Bag.
+Vocab:StudentCourse rdf:type rdfs:Class.
+
+Vocab:course rdf:type rdf:Property;
+    rdfs:domain Vocab:StudentCourse;
+    rdfs:range vivo:Course;
+    rdfs:label "Course Details";
+    rdfs:comment "Course Object".
+
+Vocab:grade rdf:type rdf:Property;
+    rdfs:domain Vocab:StudentCourse;
+    rdfs:range xsd:string;
+    rdfs:label "Grade";
+    rdfs:comment "Grade".
+
+
+
+Vocab:retookCourse rdf:type rdf:Property;
+    rdfs:domain Vocab:StudentCourse;
+    rdfs:range xsd:boolean;
+    rdfs:label "Retake Course";
+    rdfs:comment "Retake Course".

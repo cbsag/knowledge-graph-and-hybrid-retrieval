@@ -1,0 +1,32 @@
+version: "3.1"
+
+stories:
+
+
+
+
+- story: course path
+  steps:
+  - intent: info_courses
+  - action: action_course
+
+- story: display more
+  steps:
+  - intent: print_next_offsets
+  - action: action_next_offsets
+
+- story: topic path
+  steps:
+  - intent: info_topics
+  - action: action_info_topics
+
+
+- story: content path
+  steps:
+  - intent: info_content
+  - action: action_info_contents
+
+- story: student path
+  steps:
+  - intent: info_student
+  - action: action_info_students
