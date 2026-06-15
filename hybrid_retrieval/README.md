@@ -1,35 +1,28 @@
-# Hybrid Retrieval Update
+# Hybrid Retrieval
 
-This folder is the cleaned-up extension I added on top of the original course-enrollment knowledge-graph project so the repository better reflects the techniques I used later for course-enrollment QA.
+This folder is the cleaner rebuild of the later retrieval layer I added on top of the original course-enrollment knowledge-graph project.
 
-I still have the original RDF/SPARQL and chatbot code in `../rdf_graph_construction` and `../sparql_chatbot_pipeline`. What I did not have in a clean form anymore was the later retrieval setup I used to combine:
+The earlier project already had the RDF/SPARQL side in place. What I wanted to preserve here was the next step: combining structured graph answers with semantic retrieval so the system could handle natural-language enrollment questions more flexibly.
 
-- graph-based lookup for structured facts
-- semantic retrieval for softer natural-language matching
-- a hybrid path that uses both together
+## What is in here
 
-So this phase rebuilds that layer in a way that is easier to read and present.
-
-## What This Update Adds
-
-- course catalog loading from the original Concordia CSVs already in this repo
-- prerequisite extraction from the free-text prerequisite field
-- RDF graph construction over courses, prerequisites, topics, and program-planning profiles
-- SPARQL-based retrieval for credits, prerequisites, descriptions, topics, and program membership
+- catalog loading from the Concordia course and topic CSVs already in this repository
+- prerequisite extraction from free-text prerequisite fields
+- RDF graph construction over courses, prerequisites, topics, and planning profiles
+- graph-based answering for direct facts such as credits, prerequisites, topics, and program membership
 - vector retrieval over course descriptions, prerequisite text, and topic metadata
-- optional LangChain + FAISS support, with a lighter TF-IDF fallback
-- a small benchmark to compare graph, vector, and hybrid retrieval modes
+- hybrid answering that combines graph results with semantic evidence
 
-## Important Note
+## Retrieval setup
 
-The original project data already covers courses, descriptions, lectures, and topics. It does not contain a complete official program-requirements dataset, so the program layer in `data/program_profiles.json` is a curated planning view added for the enrollment QA extension. I am not presenting it as an official Concordia academic calendar export.
+The semantic retrieval layer supports two paths:
 
-That is the honest boundary here:
+- `LangChain + FAISS` when those dependencies are installed
+- `TF-IDF` fallback when I want to keep the setup lighter
 
-- original CSVs and topic/course metadata: preserved from the earlier project
-- hybrid retrieval update and program profiles: reconstructed and cleaned up from the later project direction
+That means the repo can show the intended retrieval design without depending on one exact environment.
 
-## Layout
+## Folder layout
 
 ```text
 hybrid_retrieval/
@@ -47,28 +40,33 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Example Usage
+## Example commands
 
-Build a graph export:
+Build the graph export:
 
 ```bash
 python scripts/build_graph.py
 ```
 
-Ask a question:
+Ask a question in hybrid mode:
 
 ```bash
 python scripts/ask.py --mode hybrid --question "What are the prerequisites for COMP 352?"
+```
+
+Try graph-only and vector-only retrieval:
+
+```bash
 python scripts/ask.py --mode graph --question "Which courses are in the Bachelor of Computer Science core planning view?"
 python scripts/ask.py --mode vector --question "Which course is most relevant to information retrieval and web search?"
 ```
 
-Run the benchmark:
+Run the small benchmark:
 
 ```bash
 python scripts/evaluate.py
 ```
 
-## What I Would Say In An Interview
+## Note on scope
 
-The earlier version of this project was a knowledge-graph and SPARQL system over Concordia course data. The update in this folder is the part that makes it look more like the retrieval systems work I did later: I kept the structured graph path for direct facts, added semantic retrieval over descriptions and topic metadata, and compared graph-only, vector-only, and hybrid retrieval modes for natural-language enrollment questions.
+The original project data already covered courses, descriptions, lectures, and topics. The program profiles in `data/program_profiles.json` are a curated planning layer I added for the enrollment QA extension. I kept that separation explicit because I wanted the repo to be honest about what is original and what was cleaned up later.
